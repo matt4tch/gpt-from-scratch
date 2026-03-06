@@ -1,6 +1,14 @@
 import re
 
-with open("the-verdict.txt", "r", encoding="utf-8") as f:
-    raw_text = f.read()
-preprocessed = [word.strip() for word in re.split(r'([,.:;?_!"()\']|--|\s)', raw_text) if word.strip()]
-print(len(preprocessed))
+class SimpleTokenizerV1:
+    def __init__(self, vocab: dict) -> None:
+        self.str_to_int = vocab
+        self.int_to_str = {i:s for s, i in vocab.items()}
+    
+    def encode(self, text: str) -> list[int]:
+        preprocessed = [word.strip() for word in re.split(r'([,.:;?_!"()\'\s]|--)', text) if word.strip()]
+        return [self.str_to_int[s] for s in preprocessed]
+
+    def decode(self, ids: list[int]) -> str:
+        text = " ".join([self.int_to_str[i] for i in ids])
+        return re.sub(r'\s+([,.?!"()\'])', r'\1', text)
