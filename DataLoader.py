@@ -21,5 +21,5 @@ dataloader = create_dataloader_v1(raw_text, batch_size=5, max_length=4, stride=2
 data_iter = iter(dataloader)
 first_batch = next(data_iter)
 second_batch = next(data_iter)
-print(first_batch)
-print(second_batch)
+# print(first_batch)
+# print(second_batch)
