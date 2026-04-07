@@ -95,7 +95,7 @@ class MultiHeadAttention(nn.Module):
         queries = self.W_query(x)
         values = self.W_value(x)
 
-        # Split up the last dimension of keys, queries and values into two: num_head and head_dim
+        # Split up the last dimension of keys, queries and values (d_out) into two: num_head and head_dim
         keys = keys.view(b, num_tokens, self.num_heads, self.head_dim)
         values = values.view(b, num_tokens, self.num_heads, self.head_dim)
         queries = queries.view(b, num_tokens, self.num_heads, self.head_dim)
@@ -115,5 +115,6 @@ class MultiHeadAttention(nn.Module):
         context_vec = (attn_weights @ values).transpose(1, 2)
 
         context_vec = context_vec.contiguous().view(b, num_tokens, self.d_out)
+        # The linear projection layer combines features that each of the heads store
         context_vec = self.out_proj(context_vec)
         return context_vec
