@@ -1,13 +1,3 @@
-GPT_CONFIG_124M = {
-    "vocab_size": 50257, # Vocabulary size
-    "context_length": 1024, # Context length
-    "emb_dim": 768, # Embedding dimension
-    "n_heads": 12, # Number of attention heads
-    "n_layers": 12, # Number of layers
-    "drop_rate": 0.1, # Dropout rate
-    "qkv_bias": False # Query-Key-Value bias
-}
-
 import torch
 import torch.nn as nn
 class DummyGPTModel(nn.Module):
@@ -35,13 +25,16 @@ class DummyGPTModel(nn.Module):
         pos_embeds = self.pos_emb(
             torch.arange(seq_len, device=in_idx.device)
         )
+        # Add pos_embeds to each sequence in the batch
         x = tok_embeds + pos_embeds
         # This drops some of the entries in the embeddings (sets them to zero)
         x = self.drop_emb(x)
+
         x = self.trf_blocks(x)
-        # The idea of the final norm is to ensure that the final dimension of the tensor is equal to vocab size
+        # Layer used to stabilize training
         x = self.final_norm(x)
-        # For each batch, for each token, the logits encode a probability distribution; dim: (B, seq_len, vocab)
+        # For each batch, the logits encode a probability distribution of the next token over the vocab
+        # dim: (B, seq_len, vocab)
         logits = self.out_head(x)
         return logits
 
