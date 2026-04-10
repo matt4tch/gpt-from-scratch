@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import tiktoken
-from architecture import DummyGPTModel
+from architecture import DummyGPTModel, GELU, LayerNorm
 
 GPT_CONFIG_124M = {
     "vocab_size": 50257, # Vocabulary size
@@ -38,3 +38,12 @@ mean = out.mean(dim=-1, keepdim=True)
 var = out.var(dim=-1, keepdim=True)
 print("Mean:\n", mean)
 print("Variance:\n", var)
+
+ln = LayerNorm(emb_dim=6)
+out_ln = ln(out)
+print("Layer norm mean:\n", out_ln.mean(dim=-1, keepdim=True))
+print("Layer norm variance:\n", out_ln.var(dim=-1, unbiased=False, keepdim=True))
+
+gelu = GELU()
+sample = torch.linspace(-3, 3, 6)
+print(gelu(sample))
