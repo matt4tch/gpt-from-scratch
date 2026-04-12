@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import tiktoken
-from architecture import DummyGPTModel, GELU, LayerNorm
+from architecture import DummyGPTModel, FeedForward, GELU, LayerNorm
 
 GPT_CONFIG_124M = {
     "vocab_size": 50257, # Vocabulary size
@@ -47,3 +47,8 @@ print("Layer norm variance:\n", out_ln.var(dim=-1, unbiased=False, keepdim=True)
 gelu = GELU()
 sample = torch.linspace(-3, 3, 6)
 print(gelu(sample))
+
+ffn = FeedForward(GPT_CONFIG_124M)
+x = torch.rand(2, 3, 768)
+out = ffn(x)
+print(out.shape)
