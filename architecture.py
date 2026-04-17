@@ -70,7 +70,7 @@ class TransformerBlock(nn.Module):
         return x
 
 
-class DummyGPTModel(nn.Module):
+class GPTModel(nn.Module):
     def __init__(self, cfg):
         super().__init__()
         # First argument defines the quantity of position embedding vectors to create; second quantity defines
@@ -79,10 +79,10 @@ class DummyGPTModel(nn.Module):
         self.pos_emb = nn.Embedding(cfg["context_length"], cfg["emb_dim"])
         self.drop_emb = nn.Dropout(cfg["drop_rate"])
         self.trf_blocks = nn.Sequential(
-            *[DummyTransformerBlock(cfg)
+            *[TransformerBlock(cfg)
             for _ in range(cfg["n_layers"])]
         )
-        self.final_norm = DummyLayerNorm(cfg["emb_dim"])
+        self.final_norm = LayerNorm(cfg["emb_dim"])
         self.out_head = nn.Linear(
             cfg["emb_dim"], cfg["vocab_size"], bias=False
         )
@@ -107,6 +107,9 @@ class DummyGPTModel(nn.Module):
         # dim: (B, seq_len, vocab)
         logits = self.out_head(x)
         return logits
+
+
+DummyGPTModel = GPTModel
 
 class DummyTransformerBlock(nn.Module):
     def __init__(self, cfg):

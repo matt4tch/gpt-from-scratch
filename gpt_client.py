@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import tiktoken
-from architecture import DummyGPTModel, FeedForward, GELU, LayerNorm, TransformerBlock
+from architecture import FeedForward, GELU, GPTModel, LayerNorm, TransformerBlock
 
 GPT_CONFIG_124M = {
     "vocab_size": 50257, # Vocabulary size
@@ -23,10 +23,10 @@ batch = torch.stack(batch, dim=0)
 # print(batch)
 
 torch.manual_seed(123)
-model = DummyGPTModel(GPT_CONFIG_124M)
+model = GPTModel(GPT_CONFIG_124M)
 logits = model(batch)
-# print("Output shape:", logits.shape)
-# print(logits)
+print("Output shape:", logits.shape)
+print("Total number of parameters:", sum(p.numel() for p in model.parameters()))
 
 torch.manual_seed(123)
 batch_example = torch.randn(2, 5)
