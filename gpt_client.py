@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 import tiktoken
 from architecture import FeedForward, GELU, GPTModel, LayerNorm, TransformerBlock
+from generate import generate_text_simple, text_to_token_ids, token_ids_to_text
 
 GPT_CONFIG_124M = {
     "vocab_size": 50257, # Vocabulary size
@@ -11,6 +12,16 @@ GPT_CONFIG_124M = {
     "n_layers": 12, # Number of layers
     "drop_rate": 0.1, # Dropout rate
     "qkv_bias": False # Query-Key-Value bias
+}
+
+GPT_CONFIG_SMALL = {
+    "vocab_size": 50257,
+    "context_length": 256,
+    "emb_dim": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "drop_rate": 0.1,
+    "qkv_bias": False
 }
 
 tokenizer = tiktoken.get_encoding("gpt2")
@@ -23,10 +34,19 @@ batch = torch.stack(batch, dim=0)
 # print(batch)
 
 torch.manual_seed(123)
-model = GPTModel(GPT_CONFIG_124M)
+model = GPTModel(GPT_CONFIG_SMALL)
 logits = model(batch)
 print("Output shape:", logits.shape)
 print("Total number of parameters:", sum(p.numel() for p in model.parameters()))
+
+start_context = "Hello, I am"
+token_ids = generate_text_simple(
+    model=model,
+    idx=text_to_token_ids(start_context, tokenizer),
+    max_new_tokens=10,
+    context_size=GPT_CONFIG_SMALL["context_length"],
+)
+print(token_ids_to_text(token_ids, tokenizer))
 
 torch.manual_seed(123)
 batch_example = torch.randn(2, 5)
