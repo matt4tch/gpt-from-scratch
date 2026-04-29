@@ -140,6 +140,21 @@ def train_model_simple(
     return train_losses, val_losses, track_tokens_seen
 
 
+def save_checkpoint(path, model, optimizer=None):
+    checkpoint = {"model_state_dict": model.state_dict()}
+    if optimizer is not None:
+        checkpoint["optimizer_state_dict"] = optimizer.state_dict()
+    torch.save(checkpoint, path)
+
+
+def load_checkpoint(path, model, optimizer=None, device="cpu"):
+    checkpoint = torch.load(path, map_location=device)
+    model.load_state_dict(checkpoint["model_state_dict"])
+    if optimizer is not None and "optimizer_state_dict" in checkpoint:
+        optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+    return checkpoint
+
+
 if __name__ == "__main__":
     import tiktoken
 
@@ -169,3 +184,9 @@ if __name__ == "__main__":
         start_context="Every effort moves you",
         tokenizer=tokenizer,
     )
+
+    save_checkpoint("gpt_verdict_tmp.pth", model, optimizer)
+    model_reloaded = GPTModel(GPT_CONFIG_SMALL).to(device)
+    optimizer_reloaded = torch.optim.AdamW(model_reloaded.parameters(), lr=0.0004, weight_decay=0.1)
+    load_checkpoint("gpt_verdict_tmp.pth", model_reloaded, optimizer_reloaded, device=device)
+    print("Reloaded model")
