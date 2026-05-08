@@ -1,0 +1,32 @@
+[
+  {
+    "instruction": "Rewrite the sentence to be polite.",
+    "input": "send me the file now",
+    "output": "Could you please send me the file when you have a moment?"
+  },
+  {
+    "instruction": "Classify the tone.",
+    "input": "I really appreciate your help today.",
+    "output": "positive"
+  },
+  {
+    "instruction": "Answer briefly.",
+    "input": "What is PyTorch used for?",
+    "output": "PyTorch is used for building and training machine learning models."
+  },
+  {
+    "instruction": "Rewrite the sentence to be polite.",
+    "input": "fix this bug",
+    "output": "Could you please take a look at this bug?"
+  },
+  {
+    "instruction": "Classify the tone.",
+    "input": "This is unacceptable and needs to change.",
+    "output": "negative"
+  },
+  {
+    "instruction": "Answer briefly.",
+    "input": "What does a tokenizer do?",
+    "output": "A tokenizer converts text into token IDs a model can process."
+  }
+]
